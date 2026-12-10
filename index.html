@@ -6,6 +6,9 @@
   <meta name="description" content="Generador y vista compartible del informe diario de mantenimiento de contratos.">
   <title>Dashboard Mtto Contratos</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2380d3f0'/%3E%3Cpath d='M15 44V27m12 17V18m12 26V31m12 13V23' stroke='%230b2e3b' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Dancing+Script:wght@700&amp;display=swap" rel="stylesheet">
   <style>
     :root { --sky:#80d3f0; --sky-deep:#3595ba; --ink:#12313d; --muted:#59727d; --line:#d9e7ec; --paper:#fff; --panel:#f8fcfd; --yellow:#ffe45b; --orange:#ffad42; --green:#88cc62; --red:#fa6767; }
     * { box-sizing:border-box; }
@@ -169,6 +172,43 @@
     .empty { padding:1rem; border-radius:9px; background:#f2f8fa; color:var(--muted); font-size:.88rem; }
     @media (max-width:950px) { .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .summary-layout,.grid-two,.calendar-shell { grid-template-columns:1fr; } .donut-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .alert-detail { position:static; } }
     @media (max-width:620px) { .shell { padding-inline:.75rem; } .topbar { align-items:stretch; flex-direction:column; } .admin-actions { justify-content:stretch; } .admin-actions button { flex:1; } .kpis,.summary-meta,.donut-grid,.alert-filters { grid-template-columns:1fr; } .metric-grid.cols-3 { grid-template-columns:1fr; } .tier-row { grid-template-columns:1fr 1fr; } .tier-name { grid-column:1/-1; grid-row:1; } .card { padding:.7rem; } .calendar { gap:.25rem; } .cal-day { min-height:77px; padding:.35rem; } .cal-sub { display:none; } .week-day { font-size:.62rem; } }
+
+    /* Estilos exclusivos del acceso y de la carga. */
+    body.generator-screen { color:#000; font:15px/1.6 Candara,Calibri,"Segoe UI",sans-serif; background-color:#f7eaf0; background-image:linear-gradient(rgba(190,139,163,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(190,139,163,.22) 1px,transparent 1px); background-size:40px 40px; background-position:0 23px; }
+    body.generator-screen .shell { max-width:none; padding:0; }
+    .sheet-columns { display:flex; height:24px; overflow:hidden; border-bottom:1px solid #c995ac; background:#efd3e1; }
+    .sheet-columns span { flex:0 0 40px; border-right:1px solid #d5afc1; text-align:center; font:10px/23px Candara,sans-serif; }
+    .sheet-columns span:first-child { background:#e9c6d8; }
+    .sheet-row-numbers { position:absolute; top:24px; left:0; bottom:0; width:40px; display:flex; flex-direction:column; overflow:hidden; pointer-events:none; background:#efd3e1; border-right:1px solid #c995ac; }
+    .sheet-row-numbers span { flex:0 0 40px; border-bottom:1px solid #d5afc1; text-align:center; font:10px/40px Candara,sans-serif; }
+    .upload-screen { position:relative; max-width:1600px; min-height:calc(100vh - 24px); margin:0 auto; padding:clamp(35px,8vh,90px) clamp(24px,5vw,80px) 50px 70px; display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); align-items:center; gap:clamp(24px,4vw,60px); text-align:center; }
+    .upload-heading h1 { font-family:"Bricolage Grotesque",Candara,sans-serif; font-weight:800; font-size:clamp(32px,4vw,58px); line-height:1.05; letter-spacing:-.035em; }
+    .upload-heading h1 span { display:block; margin-top:-.2em; font-family:"Dancing Script",cursive; font-size:clamp(64px,8vw,120px); font-weight:700; letter-spacing:0; line-height:1.05; }
+    .upload-content h2 { margin:0 0 48px; font:700 clamp(30px,3.5vw,48px)/1.1 Candara,Calibri,sans-serif; }
+    .upload-card { position:relative; display:grid; place-items:center; min-height:420px; margin:0 10px; padding:45px 25px 38px 48px; border:1px solid #915b76; border-radius:0; transform:rotate(-3deg); background-color:#fff9fc; background-image:linear-gradient(#e8ccd9 1px,transparent 1px),linear-gradient(90deg,#e8ccd9 1px,transparent 1px); background-size:20% 36px; background-position:30px 27px; box-shadow:9px 10px 0 #ebcadb; }
+    .upload-card:hover,.upload-card.drag-over { border-color:#915b76; background-color:#fbe8f1; box-shadow:9px 10px 0 #e3bbd0; transform:rotate(-3deg); }
+    .mini-columns { position:absolute; top:0; left:0; right:0; display:grid; grid-template-columns:30px repeat(5,1fr); height:28px; background:#efd1e0; border-bottom:1px solid #c694ac; }
+    .mini-columns i { border-right:1px solid #d5afc1; font:normal 10px/27px Candara,sans-serif; }
+    .mini-rows { position:absolute; top:28px; bottom:25px; left:0; width:30px; display:grid; grid-template-rows:repeat(8,1fr); background:#f5dbe8; border-right:1px solid #c694ac; }
+    .mini-rows i { border-bottom:1px solid #e3c2d2; font:normal 10px/30px Candara,sans-serif; }
+    .mini-tabs { position:absolute; bottom:0; left:0; right:0; height:25px; display:flex; background:#efd1e0; border-top:1px solid #c694ac; }
+    .mini-tabs i { padding:0 12px; border-right:1px solid #c694ac; font:normal 10px/24px Candara,sans-serif; }
+    .upload-message { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; width:min(100%,280px); padding:20px 16px; background:#fffafd; border:1px dashed #c78ca9; border-top:2px dotted #cc91ad; box-shadow:5px 5px 0 #75445d; transform:rotate(3deg); }
+    .upload-icon { display:grid; place-items:center; width:42px; height:42px; margin-bottom:9px; border-radius:50%; background:#f1d3e2; font-size:26px; line-height:1; }
+    .upload-screen .file-label { display:block; padding:0; color:#000; background:none; border-radius:0; box-shadow:none; font-size:20px; font-weight:700; }
+    .upload-screen .drop-note { margin:4px 0 0; color:#000; font-size:13px; font-weight:400; }
+    .upload-screen .file-note { margin:30px auto 0; color:#000; font-size:13px; }
+    .upload-screen .error { margin:15px auto 0; color:#a61f2c; }
+    .pin-screen { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:20px; background:#c4a9b7; background-image:linear-gradient(rgba(111,73,92,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(111,73,92,.16) 1px,transparent 1px); background-size:40px 40px; }
+    .pin-card { width:min(100%,360px); padding:30px; border:1px solid #a86887; background:#fff9fc; box-shadow:8px 8px 0 #d8a4bd; text-align:center; }
+    .pin-card h2 { margin:0 0 8px; font-size:30px; }
+    .pin-card p { margin:0 0 18px; }
+    .pin-input { width:100%; padding:12px; border:1px solid #c995ac; background:#fff; text-align:center; font:700 26px Candara,sans-serif; letter-spacing:.45em; }
+    .pin-keypad { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:15px; }
+    .pin-keypad button { min-height:48px; padding:11px 19px; border:1px solid #94546f; border-radius:0; background:#d782a9; box-shadow:4px 4px 0 #75445d; color:#000; font:700 20px Candara,sans-serif; }
+    .pin-keypad .pin-clear { font-size:14px; }
+    .pin-error { min-height:22px; margin:10px 0 0 !important; color:#a61f2c; font-size:14px; }
+    @media(max-width:720px) { .upload-screen { grid-template-columns:1fr; align-content:center; gap:40px; padding:40px 24px 50px 64px; } .upload-content h2 { margin-bottom:30px; } .upload-card { min-height:280px; } }
   </style>
 </head>
 <body>
@@ -362,6 +402,7 @@
       return snapshot;
     }
     function renderDashboard(snapshot){
+      document.body.classList.remove('generator-screen');
       snapshot=restoreSnapshotTypes(snapshot);
       current={snapshot,person:'__all__',metric:'percentage',alertDate:dayKey(atMidnight(new Date())),calendarMonth:new Date(new Date().getFullYear(),new Date().getMonth(),1)};
       document.body.classList.toggle('snapshot',!!document.getElementById('snapshot-data').textContent.trim());
@@ -421,10 +462,24 @@
     }
     function refreshSegments(showTables=true){const s=current.snapshot.segments;if(showTables){document.getElementById('segments-count').innerHTML=`<h3>Valores</h3>${segmentTable(s,current.person,'count')}`;document.getElementById('segments-percent').innerHTML=`<h3>Porcentajes</h3>${segmentTable(s,current.person,'percentage')}`;}document.getElementById('segment-chart').innerHTML=`<div class="segment-chart-head"><h3>Distribución por segmento</h3><div class="metric-toggle" aria-label="Métrica de los gráficos"><button data-metric="percentage" class="${current.metric==='percentage'?'active':''}">Porcentajes</button><button data-metric="count" class="${current.metric==='count'?'active':''}">Cantidades</button></div></div>${pieCharts(s,current.person,current.metric)}`;}
     function refreshCalendar(){const calendar=document.getElementById('calendar');calendar.innerHTML=renderCalendar(current.snapshot,current.alertDate,current.calendarMonth);document.getElementById('alert-detail').innerHTML=alertDetails(current.snapshot,current.alertDate);bindAlertFilters();calendar.querySelectorAll('[data-alert-date]').forEach(b=>b.addEventListener('click',()=>{current.alertDate=b.dataset.alertDate;refreshCalendar();}));calendar.querySelectorAll('[data-calendar-shift]').forEach(b=>b.addEventListener('click',()=>{const shift=Number(b.dataset.calendarShift),next=new Date(current.calendarMonth.getFullYear(),current.calendarMonth.getMonth()+shift,1),prefix=`${next.getFullYear()}-${String(next.getMonth()+1).padStart(2,'0')}-`,available=Object.keys(current.snapshot.alerts||{}).filter(key=>key.startsWith(prefix)).sort();current.calendarMonth=next;current.alertDate=available[0]||dayKey(next);refreshCalendar();}));const todayButton=calendar.querySelector('[data-calendar-today]');if(todayButton)todayButton.addEventListener('click',()=>{const today=atMidnight(new Date());current.calendarMonth=new Date(today.getFullYear(),today.getMonth(),1);current.alertDate=dayKey(today);refreshCalendar();});}
-    function renderUpload(){document.body.classList.remove('snapshot');app.innerHTML=`<section class="upload-screen"><p class="eyebrow">Generador diario</p><h1>Convierte el informe Excel en un dashboard compartible</h1><p>Carga el archivo <strong>INFORME DIARIO</strong>. Podrás revisar la vista y descargar un único HTML con los datos incorporados.</p><div class="upload-card" id="upload-card"><label class="file-label" for="excel-file">Seleccionar archivo Excel</label><input id="excel-file" type="file" accept=".xlsx,.xlsm,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><p class="drop-note" id="drop-note">o arrastra aquí tu archivo Excel</p><p class="file-note">El archivo se procesa localmente en este navegador.</p><p id="upload-error" class="error" role="alert"></p></div></section>`;const input=document.getElementById('excel-file'),card=document.getElementById('upload-card'),dropNote=document.getElementById('drop-note'),resetDrop=()=>{card.classList.remove('drag-over');dropNote.textContent='o arrastra aquí tu archivo Excel';};input.addEventListener('change',e=>processFile(e.target.files[0]));['dragenter','dragover'].forEach(event=>card.addEventListener(event,e=>{e.preventDefault();card.classList.add('drag-over');dropNote.textContent='Suelta el archivo Excel para cargarlo';}));card.addEventListener('dragleave',e=>{if(!card.contains(e.relatedTarget))resetDrop();});card.addEventListener('dragend',resetDrop);card.addEventListener('drop',e=>{e.preventDefault();resetDrop();processFile(e.dataTransfer.files[0]);});}
+    function renderUpload(){
+      document.body.classList.remove('snapshot'); document.body.classList.add('generator-screen');
+      const columns=['',...Array.from({length:52},(_,i)=>i<26?String.fromCharCode(65+i):'A'+String.fromCharCode(65+i-26))];
+      app.innerHTML=`<div class="sheet-columns" aria-hidden="true">${columns.map(c=>`<span>${c}</span>`).join('')}</div><div class="sheet-row-numbers" aria-hidden="true">${Array.from({length:80},(_,i)=>`<span>${i+1}</span>`).join('')}</div><section class="upload-screen"><div class="upload-heading"><h1>Generador diario<span>dashboard</span></h1></div><div class="upload-content"><div class="upload-card" id="upload-card"><span class="mini-columns" aria-hidden="true"><i></i><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i></span><span class="mini-rows" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></span><div class="upload-message"><span class="upload-icon" aria-hidden="true">↑</span><label class="file-label" for="excel-file">Seleccionar archivo Excel</label><input id="excel-file" type="file" accept=".xlsx,.xlsm,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><p class="drop-note" id="drop-note">o arrastra aquí tu archivo Excel</p></div><span class="mini-tabs" aria-hidden="true"><i>Formatos:</i><i>.xlsx</i><i>.xlsm</i></span></div><p id="upload-error" class="error" role="alert"></p></div></section>`;
+      const input=document.getElementById('excel-file'),card=document.getElementById('upload-card'),dropNote=document.getElementById('drop-note'),resetDrop=()=>{card.classList.remove('drag-over');dropNote.textContent='o arrastra aquí tu archivo Excel';};input.addEventListener('change',e=>processFile(e.target.files[0]));['dragenter','dragover'].forEach(event=>card.addEventListener(event,e=>{e.preventDefault();card.classList.add('drag-over');dropNote.textContent='Suelta el archivo Excel para cargarlo';}));card.addEventListener('dragleave',e=>{if(!card.contains(e.relatedTarget))resetDrop();});card.addEventListener('dragend',resetDrop);card.addEventListener('drop',e=>{e.preventDefault();resetDrop();processFile(e.dataTransfer.files[0]);});
+    }
+    function renderPin(){
+      document.body.classList.add('generator-screen');
+      app.innerHTML=`<section class="pin-screen" aria-labelledby="pin-title"><div class="pin-card"><h2 id="pin-title">Ingrese su PIN</h2><p>Digite los cuatro números para continuar.</p><form id="pin-form"><input class="pin-input" id="pin-input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-label="PIN de cuatro dígitos" aria-describedby="pin-error" required><div class="pin-keypad" aria-label="Teclado numérico">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-digit="${n}">${n}</button>`).join('')}<button type="button" class="pin-clear" id="pin-clear">Borrar</button><button type="button" data-digit="0">0</button><button type="submit" class="pin-clear">Entrar</button></div><p class="pin-error" id="pin-error" role="status" aria-live="polite"></p></form></div></section>`;
+      const input=document.getElementById('pin-input'),error=document.getElementById('pin-error');
+      input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,4);error.textContent='';});
+      app.querySelector('.pin-keypad').addEventListener('click',e=>{const digit=e.target.closest('[data-digit]');if(digit&&input.value.length<4){input.value+=digit.dataset.digit;error.textContent='';input.focus();}});
+      document.getElementById('pin-clear').addEventListener('click',()=>{input.value=input.value.slice(0,-1);error.textContent='';input.focus();});
+      document.getElementById('pin-form').addEventListener('submit',e=>{e.preventDefault();if(input.value!=='2026'){error.textContent='PIN incorrecto. Inténtelo de nuevo.';input.value='';input.focus();return;}renderUpload();});input.focus();
+    }
     async function processFile(file){if(!file)return;const error=document.getElementById('upload-error');const extension=file.name.split('.').pop().toLowerCase();if(!['xlsx','xlsm'].includes(extension)){error.textContent='Selecciona o arrastra un archivo Excel (.xlsx o .xlsm).';return;}error.textContent='Leyendo el Excel y generando la vista…';try{const files=await unzip(await file.arrayBuffer());const snapshot=derive(parseWorkbook(files));renderDashboard(snapshot);}catch(err){console.error(err);error.textContent=err.message||'No fue posible procesar el archivo.';}}
     function downloadSnapshot(){const openTag='<script id="snapshot-data" type="application/json">',closeTag='<\/script>',marker=openTag+closeTag;const data=JSON.stringify(current.snapshot).replace(/</g,'\\u003c');let source='<!doctype html>\n'+document.documentElement.outerHTML;source=source.replace(marker,openTag+data+closeTag);const blob=new Blob([source],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`Dashboard Mtto Contratos - ${current.snapshot.cutoff}.html`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-    const embedded=document.getElementById('snapshot-data').textContent.trim();if(embedded){try{renderDashboard(JSON.parse(embedded));}catch(err){console.error(err);app.innerHTML=`<p class="error">El dashboard compartido no se pudo abrir. ${esc(err&&err.message?err.message:'Error desconocido.')}</p>`;}}else renderUpload();
+    const embedded=document.getElementById('snapshot-data').textContent.trim();if(embedded){try{renderDashboard(JSON.parse(embedded));}catch(err){console.error(err);app.innerHTML=`<p class="error">El dashboard compartido no se pudo abrir. ${esc(err&&err.message?err.message:'Error desconocido.')}</p>`;}}else renderPin();
   })();
   </script>
 </body>
